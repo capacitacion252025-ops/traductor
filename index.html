@@ -2,79 +2,57 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Traductor PRO</title>
+<title>Traductor Español - Inglés</title>
 
 <style>
 body {
-    margin: 0;
-    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e1e2f, #2a2a40);
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
+    font-family: Arial, sans-serif;
 }
 
 .app {
-    width: 420px;
-    background: #1e1e2f;
-    border-radius: 20px;
+    background: #2d2d44;
     padding: 20px;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    border-radius: 20px;
+    width: 320px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+h2 {
     color: white;
 }
 
-.header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-select {
-    padding: 8px;
-    border-radius: 8px;
-    border: none;
-}
-
-.swap {
-    cursor: pointer;
-    font-size: 20px;
-    color: #00ffcc;
-}
-
-textarea {
+input {
     width: 100%;
-    height: 100px;
+    padding: 10px;
     border-radius: 10px;
     border: none;
-    padding: 10px;
-    margin-top: 10px;
-    resize: none;
-}
-
-.resultado {
-    margin-top: 10px;
-    background: #2d2d44;
-    padding: 10px;
-    border-radius: 10px;
-    min-height: 80px;
-    color: #00ffcc;
+    margin: 10px 0;
+    font-size: 16px;
 }
 
 button {
-    width: 100%;
-    margin-top: 10px;
-    padding: 12px;
+    padding: 10px 20px;
     border: none;
     border-radius: 10px;
     background: #4a90e2;
     color: white;
-    font-size: 16px;
     cursor: pointer;
 }
 
 button:hover {
     background: #357abd;
+}
+
+.resultado {
+    margin-top: 15px;
+    font-size: 18px;
+    color: #00ffcc;
 }
 </style>
 </head>
@@ -82,21 +60,9 @@ button:hover {
 <body>
 
 <div class="app">
-    <div class="header">
-        <select id="from">
-            <option value="es">Español</option>
-            <option value="en">Inglés</option>
-        </select>
+    <h2>Traductor ES → EN</h2>
 
-        <div class="swap" onclick="intercambiar()">⇄</div>
-
-        <select id="to">
-            <option value="en">Inglés</option>
-            <option value="es">Español</option>
-        </select>
-    </div>
-
-    <textarea id="texto" placeholder="Escribe aquí..."></textarea>
+    <input type="text" id="texto" placeholder="Escribe una palabra...">
 
     <button onclick="traducir()">Traducir</button>
 
@@ -104,43 +70,29 @@ button:hover {
 </div>
 
 <script>
-async function traducir() {
-    let texto = document.getElementById("texto").value;
-    let from = document.getElementById("from").value;
-    let to = document.getElementById("to").value;
+// Diccionario básico
+const diccionario = {
+    "hola": "hello",
+    "adios": "goodbye",
+    "gracias": "thank you",
+    "por favor": "please",
+    "casa": "house",
+    "perro": "dog",
+    "gato": "cat",
+    "comida": "food",
+    "agua": "water",
+    "trabajo": "work"
+};
+
+function traducir() {
+    let texto = document.getElementById("texto").value.toLowerCase().trim();
     let resultado = document.getElementById("resultado");
 
-    if (!texto) {
-        resultado.innerText = "Escribe algo...";
-        return;
+    if (diccionario[texto]) {
+        resultado.innerText = diccionario[texto];
+    } else {
+        resultado.innerText = "Traducción no encontrada";
     }
-
-    resultado.innerText = "Traduciendo...";
-
-    try {
-        let res = await fetch("https://api.mymemory.translated.net/get?q=" 
-            + encodeURIComponent(texto) + "&langpair=" + from + "|" + to);
-
-        let data = await res.json();
-
-        if (data.responseData.translatedText) {
-            resultado.innerText = data.responseData.translatedText;
-        } else {
-            resultado.innerText = "No se pudo traducir";
-        }
-
-    } catch (error) {
-        resultado.innerText = "Error de conexión";
-    }
-}
-
-function intercambiar() {
-    let from = document.getElementById("from");
-    let to = document.getElementById("to");
-
-    let temp = from.value;
-    from.value = to.value;
-    to.value = temp;
 }
 </script>
 
